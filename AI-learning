@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Catherine · AI研习">
+<meta property="og:description" content="一个创业者的AI实战笔记。生图、调研、写稿、PPT、知识管理——不是教程，是踩过的坑和管用的招。">
+<meta property="og:image" content="">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<title>Catherine · AI研习 — 创业者的AI实战笔记</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #fff; --text: #2c1f14; --text2: #5c4a3a; --text3: #9a8570;
+    --accent: #8b4513; --gold: #c8966c; --gold-light: #e8d5c0;
+    --line: rgba(80,50,30,.1); --line-strong: rgba(80,50,30,.18);
+    --radius: 14px; --radius-sm: 10px;
+    --shadow: 0 2px 20px rgba(80,50,30,.05); --shadow-lg: 0 8px 40px rgba(80,50,30,.08);
+    --serif: 'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',serif;
+    --sans: 'Noto Sans SC','PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif;
+    --transition: .25s cubic-bezier(.4,0,.2,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.78;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  ::selection{background:var(--gold-light);color:var(--accent)}
+  a{color:var(--accent);text-decoration:none;transition:var(--transition)}
+  a:hover{opacity:.75}
+
+  .wrap{max-width:840px;margin:0 auto;padding:0 24px 100px}
+
+  /* ── NAV ── */
+  nav{position:sticky;top:0;z-index:100;background:rgba(250,248,245,.94);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);padding:0 24px;
+    display:flex;gap:0;font-size:13px;font-weight:600;overflow-x:auto}
+  nav a{color:var(--text3);border:none;padding:16px 18px;white-space:nowrap;
+    position:relative;letter-spacing:.03em}
+  nav a::after{content:'';position:absolute;bottom:0;left:18px;right:18px;height:2px;
+    background:var(--accent);transform:scaleX(0);transition:transform var(--transition)}
+  nav a:hover,nav a.on{color:var(--accent)}
+  nav a.on::after{transform:scaleX(1)}
+
+  /* ── HERO ── */
+  .hero{padding:80px 0 48px;text-align:center;position:relative}
+  .hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+    width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--gold-light) 0%,transparent 70%);opacity:.5;z-index:-1}
+  .hero .eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:16px}
+  .hero h1{font-family:var(--serif);font-size:clamp(40px,6vw,60px);font-weight:900;
+    letter-spacing:-.03em;line-height:1.12}
+  .hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{color:var(--text2);font-size:17px;max-width:480px;margin:16px auto 0;line-height:1.7}
+  .hero .tags{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .tag{display:inline-block;padding:6px 16px;border-radius:100px;font-size:12px;
+    font-weight:600;background:rgba(139,69,19,.06);color:var(--accent);
+    letter-spacing:.02em;border:1px solid rgba(139,69,19,.1)}
+
+  /* ── SECTION ── */
+  section{margin-top:72px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .sec-head .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+  .sec-head h2{font-family:var(--serif);font-size:26px;font-weight:800;letter-spacing:-.01em}
+  .sec-head .count{font-size:13px;color:var(--text3);font-weight:500}
+
+  /* ── CARDS ── */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 26px;box-shadow:var(--shadow);transition:var(--transition)}
+  .card:hover{box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+  .card .icon{font-size:32px;margin-bottom:10px}
+  .card h4{font-size:16px;font-weight:700;margin-bottom:6px}
+  .card p{font-size:14px;color:var(--text2);line-height:1.7}
+  .card .meta{font-size:12px;color:var(--text3);margin-top:10px;display:flex;align-items:center;gap:6px}
+  .card .meta .dot-meta{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+  /* ── LOG ── */
+  .log-entry{padding:20px 0;border-bottom:1px solid var(--line);display:flex;gap:20px;align-items:flex-start}
+  .log-entry:last-child{border:none}
+  .log-entry .date{font-size:12px;color:var(--text3);font-weight:600;white-space:nowrap;
+    padding-top:3px;min-width:72px;letter-spacing:.04em}
+  .log-entry .body h4{font-size:16px;font-weight:700;margin-bottom:4px}
+  .log-entry .body p{font-size:14px;color:var(--text2);line-height:1.7}
+  .log-entry .body .tag-row{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag-sm{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;
+    font-weight:600;background:rgba(139,69,19,.05);color:var(--gold);letter-spacing:.02em}
+
+  /* ── TOOLS ── */
+  .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:18px 20px;transition:var(--transition);cursor:default}
+  .tool:hover{box-shadow:var(--shadow-lg);border-color:var(--gold-light)}
+  .tool .name{font-weight:700;font-size:14px;color:var(--accent);margin-bottom:4px}
+  .tool .desc{font-size:12px;color:var(--text3);line-height:1.6}
+
+  /* ── FOOTER ── */
+  footer{text-align:center;padding:72px 0 36px;color:var(--text3);font-size:13px}
+  footer .divider{width:40px;height:2px;background:var(--gold-light);margin:0 auto 28px}
+  footer p{margin-top:4px}
+  footer a{color:var(--text3);border-bottom:1px solid var(--line)}
+  footer a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+
+  /* ── MOBILE ── */
+  @media(max-width:640px){
+    .hero{padding:56px 0 36px}
+    .hero h1{font-size:34px}
+    .hero .sub{font-size:15px}
+    .cards{grid-template-columns:1fr}
+    .tools-grid{grid-template-columns:repeat(2,1fr)}
+    .log-entry{flex-direction:column;gap:4px}
+    .log-entry .date{min-width:auto}
+    nav{padding:0 12px}
+    nav a{padding:14px 12px;font-size:12px}
+    section{margin-top:48px}
+  }
+
+  @media(prefers-color-scheme:dark){
+    :root{--bg:#1a1612;--card:#231e18;--text:#e8dcc8;--text2:#b8a890;--text3:#7a6d5c;
+      --accent:#d4a44c;--gold:#c8966c;--gold-light:#3d3020;
+      --line:rgba(200,180,150,.1);--line-strong:rgba(200,180,150,.18);
+      --shadow:0 2px 20px rgba(0,0,0,.15);--shadow-lg:0 8px 40px rgba(0,0,0,.2)}
+    .hero::before{opacity:.25}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#about" class="on">首页</a>
+  <a href="#log">研习日志</a>
+  <a href="#domains">五大领域</a>
+  <a href="#cases">实战案例</a>
+  <a href="#share">对外分享</a>
+  <a href="#tools">工具箱</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ═══════ HERO ═══════ -->
+<section id="about" class="hero">
+  <p class="eyebrow">Entrepreneur's AI Playbook</p>
+  <h1>Catherine<em>·AI研习</em></h1>
+  <p class="sub">一个创业者的AI实战笔记。生图、调研、写稿、PPT、知识管理——不是教程，是踩过的坑和管用的招。</p>
+  <div class="tags">
+    <span class="tag">AI生图</span><span class="tag">AI调研</span><span class="tag">AI写稿</span>
+    <span class="tag">AI做PPT</span><span class="tag">知识管理</span><span class="tag">创业者视角</span>
+  </div>
+</section>
+
+<!-- ═══════ 研习日志 ═══════ -->
+<section id="log">
+  <div class="sec-head"><span class="dot"></span><h2>研习日志</h2><span class="count">每次学新东西，这里加一行</span></div>
+
+  <div class="log-entry">
+    <span class="date">2026.06.23</span>
+    <div class="body">
+      <h4>搭建AI研习知识库框架</h4>
+      <p>在Obsidian中建立五大领域学习体系。设计"日志→索引→案例→分享"四层结构，确保每学一个东西都能沉淀到正确位置。同步创建HTML版对外展示页面。</p>
+      <div class="tag-row"><span class="tag-sm">知识管理</span><span class="tag-sm">Obsidian</span></div>
+    </div>
+  </div>
+
+  <div class="log-entry">
+    <span class="date">2026.06.18</span>
+    <div class="body">
+      <h4>昭君PPT · 32条提示词全流程</h4>
+      <p>为政府汇报PPT生成17页视觉底图。从极简杂志风迭代到汉韵蒙风×宫廷卷轴风格，核心心得：抽象概念不如具体画面描述，风格统一靠关键词重复。</p>
+      <div class="tag-row"><span class="tag-sm">AI生图</span><span class="tag-sm">Midjourney</span><span class="tag-sm">DALL·E</span></div>
+    </div>
+  </div>
+
+  <div class="log-entry">
+    <span class="date">2026.06.10</span>
+    <div class="body">
+      <h4>疗愈经济行业深度调研</h4>
+      <p>AI辅助完成14章全维度调研报告。覆盖市场规模、10大赛道、10大商业模式。关键发现：AI调研的瓶颈不在搜索广度，而在判断数据可信度和多源交叉验证。</p>
+      <div class="tag-row"><span class="tag-sm">AI调研</span><span class="tag-sm">Perplexity</span></div>
+    </div>
+  </div>
+
+  <div class="log-entry">
+    <span class="date">2026.05.27</span>
+    <div class="body">
+      <h4>建立"语气库"：同一件事讲给三种人听</h4>
+      <p>为政府汇报、投资人提案、C端社交内容分别建立固定prompt模板和语气规则。核心心得：AI做初稿翻译，人做策略判断——"什么时候该说什么"永远是你定的。</p>
+      <div class="tag-row"><span class="tag-sm">AI写稿</span><span class="tag-sm">Claude</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 五大领域 ═══════ -->
+<section id="domains">
+  <div class="sec-head"><span class="dot"></span><h2>五大研习领域</h2></div>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h4>AI生图</h4>
+      <p>从写提示词到搭建ComfyUI工作流。目标是建立可复用的视觉资产体系，让每次新项目不用从零开始。</p>
+      <p class="meta"><span class="dot-meta"></span>Midjourney · DALL·E · ComfyUI</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h4>AI调研</h4>
+      <p>用AI做市场扫描、竞品分析、数据验证。AI扫面、人工深挖、AI整理——三步走的标准工作流。</p>
+      <p class="meta"><span class="dot-meta"></span>Perplexity · NotebookLM</p>
+    </div>
+    <div class="card">
+      <div class="icon">✍️</div>
+      <h4>AI写稿</h4>
+      <p>同一件事讲给政府/投资人/C端听。三套固定语气模板，一键切换受众视角。</p>
+      <p class="meta"><span class="dot-meta"></span>Claude · ChatGPT · 语气库</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h4>AI做PPT</h4>
+      <p>从Markdown大纲到可演示成品。工作流：大纲→AI生成→AI配图→手动微调。</p>
+      <p class="meta"><span class="dot-meta"></span>Gamma.app · 美图AI · WPS AI</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h4>知识管理</h4>
+      <p>让Obsidian知识库自己"活"起来。AI辅助发现断链、隐藏关联和过时信息。</p>
+      <p class="meta"><span class="dot-meta"></span>Obsidian · Smart Connections</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 实战案例 ═══════ -->
+<section id="cases">
+  <div class="sec-head"><span class="dot"></span><h2>实战案例</h2><span class="count">真实项目，真实踩坑</span></div>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🖼️</div>
+      <h4>昭君PPT · 32条提示词复盘</h4>
+      <p>为文旅演艺政府汇报PPT生成17页视觉底图。四轮迭代，从简到繁再简，最终锁定"暗金绢帛+云纹装饰"风格系统。</p>
+      <p class="meta"><span class="dot-meta"></span>领域：AI生图 · 案例已沉淀</p>
+    </div>
+    <div class="card">
+      <div class="icon">📈</div>
+      <h4>疗愈经济 · 14章深度报告</h4>
+      <p>为于娜疗愈IP做的全行业调研背书。GWI全球报告+艾瑞+券商研报多源交叉验证。</p>
+      <p class="meta"><span class="dot-meta"></span>领域：AI调研 · 案例已沉淀</p>
+    </div>
+    <div class="card">
+      <div class="icon">🗣️</div>
+      <h4>语气库 · 三套Prompt模板</h4>
+      <p>同一批产品信息，对政府讲文化自信，对投资人讲ROI，对C端讲体验。AI翻译，人做判断。</p>
+      <p class="meta"><span class="dot-meta"></span>领域：AI写稿 · 模板已建立</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎭</div>
+      <h4>昭君出塞 · 方案全链路</h4>
+      <p>从历史考据→内容策划→商业模式→政府对接→视觉产出，完整策划流程的AI辅助实践。</p>
+      <p class="meta"><span class="dot-meta"></span>领域：综合实战 · 进行中</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 对外分享 ═══════ -->
+<section id="share">
+  <div class="sec-head"><span class="dot"></span><h2>对外分享</h2><span class="count">可以发给朋友的干货</span></div>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🧰</div>
+      <h4>创业者的AI工具箱</h4>
+      <p>面向企业家/创业者的精简版指南。五种武器、三个原则、我的实战案例。不讲技术参数，只讲你用得上什么。</p>
+      <p class="meta"><span class="dot-meta"></span>已发布 · 持续更新</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏗️</div>
+      <h4>如何用AI做一场文旅大秀</h4>
+      <p>昭君项目全流程复盘：内容策划→商业模式→政府对接→视觉产出。从零到一的完整记录。</p>
+      <p class="meta"><span class="dot-meta"></span>撰写中</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 工具箱 ═══════ -->
+<section id="tools">
+  <div class="sec-head"><span class="dot"></span><h2>推荐工具</h2><span class="count">用过且好用的</span></div>
+  <div class="tools-grid">
+    <div class="tool"><div class="name">Midjourney</div><div class="desc">封面级AI生图首选</div></div>
+    <div class="tool"><div class="name">ComfyUI</div><div class="desc">节点化批量出图工作流</div></div>
+    <div class="tool"><div class="name">DALL·E</div><div class="desc">语义理解最强，中文友好</div></div>
+    <div class="tool"><div class="name">Perplexity Pro</div><div class="desc">深度调研，自动引用来源</div></div>
+    <div class="tool"><div class="name">NotebookLM</div><div class="desc">喂入PDF→播客式综述</div></div>
+    <div class="tool"><div class="name">Claude</div><div class="desc">长文写作/策略讨论</div></div>
+    <div class="tool"><div class="name">ChatGPT</div><div class="desc">多模态+联网综合助手</div></div>
+    <div class="tool"><div class="name">Gamma.app</div><div class="desc">AI一键生成PPT</div></div>
+    <div class="tool"><div class="name">美图AI PPT</div><div class="desc">中文模板丰富，生图内嵌</div></div>
+    <div class="tool"><div class="name">Obsidian</div><div class="desc">第二大脑，知识库基座</div></div>
+    <div class="tool"><div class="name">Smart Connections</div><div class="desc">Obsidian自动关联笔记插件</div></div>
+    <div class="tool"><div class="name">WPS AI</div><div class="desc">国产PPT+文档AI助手</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="divider"></div>
+  <p>Catherine · AI研习 © 2026</p>
+  <p>基于 <a href="https://obsidian.md" target="_blank">Obsidian</a> 知识库构建 · 持续更新</p>
+  <p style="font-size:11px;margin-top:6px">last update: 2026.06.23</p>
+</footer>
+
+</div>
+
+<script>
+// smooth scroll
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',function(e){
+  e.preventDefault();document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+}));
+// highlight nav on scroll
+let sections=[],navs=[];
+document.querySelectorAll('section[id]').forEach(s=>sections.push(s));
+document.querySelectorAll('nav a').forEach(a=>navs.push(a));
+window.addEventListener('scroll',()=>{
+  let cur='';sections.forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id;});
+  navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+});
+</script>
+</body>
+</html>
